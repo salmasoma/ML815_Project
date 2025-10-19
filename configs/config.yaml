@@ -1,0 +1,46 @@
+# ML815 Project Configuration
+
+# Random seed for reproducibility
+seed: 42
+
+# Data configuration
+data:
+  radiomics_csv: "../data/5_class_radiomics_final.csv"
+  dwi_matrix_csv: "../data/dwi_matrix.csv"
+
+# Feature dimensions
+radiomics_dim: 107
+anatcl_dim: 512
+
+# Model architecture parameters
+model:
+  hidden_dim: 320
+  num_layers: 2
+  num_heads: 4
+  dropout: 0.5
+  edge_feat_dim: 96
+
+# Training parameters
+training:
+  batch_size: 16
+  epochs: 140
+  learning_rate: 0.0003239994015646357
+  weight_decay: 1.289470512143485e-05
+  augmentation_ratio: 0.18370652147922933
+  pct_start: 0.4
+  
+# Loss function parameters
+loss:
+  stage_weights: [2.0, 1.5, 1.0, 1.0]  # Stage 1, 2, 3a, 3b weights
+  label_smoothing: 0.1
+
+# Early stopping
+early_stopping:
+  patience: 40
+  min_delta: 0.001
+
+# Output configuration
+output:
+  save_checkpoints: true
+  save_predictions: true
+  log_level: "INFO"
